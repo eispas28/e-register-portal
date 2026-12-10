@@ -2840,7 +2840,7 @@ function Datepicker({
       minWidth: "13.75rem",
       padding: "0.625rem 0.875rem",
       background: "var(--ax-surface-card)",
-      border: "1px solid var(--ax-border)",
+      border: "1px solid var(--ax-border-input, #8D949B)",
       borderRadius: "var(--ax-radius-md)",
       boxShadow: "var(--ax-shadow-xs)",
       cursor: "pointer",
@@ -3224,7 +3224,7 @@ const SIZES = {
     lineHeight: "1.5rem"
   }
 };
-const FIELD_BORDER = "#CED4DA";
+const FIELD_BORDER = "var(--ax-border-input, #8D949B)";
 const FIELD_SHADOW = "0px 1px 2px 0px rgba(10,13,18,0.05)";
 
 /**
@@ -3902,7 +3902,7 @@ function SearchBox({
       gap: "var(--ax-space-2)",
       padding: "0.5625rem var(--ax-space-3)",
       background: "var(--ax-surface-card)",
-      border: "1px solid var(--ax-border)",
+      border: "1px solid var(--ax-border-input, #8D949B)",
       borderRadius: "var(--ax-radius-md)",
       boxShadow: "var(--ax-shadow-xs)"
     }
@@ -4057,7 +4057,7 @@ function Select({
       fontSize: sm ? "0.875rem" : "1rem",
       color: "var(--ax-gray-900)",
       background: disabled ? "var(--ax-surface-disabled)" : "#fff",
-      border: `1px solid ${invalid ? "#F1AEB5" : open ? "#6EA8FE" : "#CED4DA"}`,
+      border: `1px solid ${invalid ? "#F1AEB5" : open ? "#6EA8FE" : "var(--ax-border-input, #8D949B)"}`,
       borderRadius: "var(--ax-radius-md)",
       boxShadow: "0px 1px 2px 0px rgba(10,13,18,0.05)",
       outline: "none",
@@ -5496,7 +5496,7 @@ function ButtonTrigger({
       padding: "0.625rem 0.875rem",
       borderRadius: "var(--ax-radius-sm)",
       background: hover ? "rgb(242,242,242)" : "rgb(255,255,255)",
-      boxShadow: "inset 0 0 0 1px rgb(206,212,218), " + SH + (open ? ", " + RING : ""),
+      boxShadow: "inset 0 0 0 1px var(--ax-border-input, #8D949B), " + SH + (open ? ", " + RING : ""),
       fontFamily: "var(--ax-font-base)",
       fontWeight: 600,
       fontSize: "var(--ax-text-sm)",
