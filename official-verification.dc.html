@@ -268,7 +268,7 @@ class Component extends DCLogic {
     if (prev.showRedirect !== this.props.showRedirect || prev.stateName !== this.props.stateName) this.start();
     this.syncHash();
   }
-  componentWillUnmount() { window.removeEventListener('popstate', this._onPop); clearTimeout(this._t); clearTimeout(this._toastT); clearTimeout(this._sendT); clearTimeout(this._subT); }
+  componentWillUnmount() { window.removeEventListener('popstate', this._onPop); clearTimeout(this._printT); this._printFrame && this._printFrame.remove(); clearTimeout(this._t); clearTimeout(this._toastT); clearTimeout(this._sendT); clearTimeout(this._subT); }
   // Deep links: each screen has its own URL hash (e.g. #/verified/code), so a copied link reopens that exact screen.
   screenOf(st) {
     if (st.phase !== 'verify') return '';
@@ -386,10 +386,20 @@ class Component extends DCLogic {
         if (this.state.printing) return;
         this.setState({ printing: true });
         clearTimeout(this._printT);
-        this._printT = setTimeout(() => {
-          this.setState({ printing: false, modal: null });
-          try { window.print(); } catch (err) {}
-        }, 900);
+        // Load the printable reference copy (PDF) in a hidden frame and open the system print dialog for it.
+        const src = 'assets/reference-copy.pdf';
+        const done = () => { clearTimeout(this._printT); this.setState({ printing: false, modal: null }); };
+        const fallback = () => { done(); try { window.open(src, '_blank', 'noopener'); } catch (err) {} };
+        if (this._printFrame) { this._printFrame.remove(); this._printFrame = null; }
+        const f = document.createElement('iframe');
+        f.setAttribute('aria-hidden', 'true');
+        f.title = 'Reference copy';
+        f.style.cssText = 'position: fixed; right: 0; bottom: 0; width: 0; height: 0; border: 0; visibility: hidden;';
+        f.onload = () => { setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); done(); } catch (err) { fallback(); } }, 300); };
+        f.src = src;
+        document.body.appendChild(f);
+        this._printFrame = f;
+        this._printT = setTimeout(fallback, 8000);
       },
       printSending: !!this.state.printSending,
       confirmPrint: (e) => {
