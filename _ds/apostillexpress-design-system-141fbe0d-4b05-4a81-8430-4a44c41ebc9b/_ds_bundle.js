@@ -130,22 +130,22 @@ const NEUTRAL = {
   secondary: {
     default: {
       bg: "rgb(255,255,255)",
-      sh: "inset 0 0 0 1px rgb(206,212,218), " + SH,
+      sh: "inset 0 0 0 1px rgb(132,139,146), " + SH,
       c: "rgb(73,80,87)"
     },
     hover: {
       bg: "rgb(242,242,242)",
-      sh: "inset 0 0 0 1px rgb(206,212,218), 0px 2px 4px 0px rgba(0,0,0,0.075)",
+      sh: "inset 0 0 0 1px rgb(132,139,146), 0px 2px 4px 0px rgba(0,0,0,0.075)",
       c: "rgb(52,58,64)"
     },
     focus: {
       bg: "rgb(255,255,255)",
-      sh: "inset 0 0 0 1px rgb(213,215,218), " + SH,
+      sh: "inset 0 0 0 1px rgb(132,139,146), " + SH,
       c: "rgb(52,58,64)"
     },
     loading: {
       bg: "rgb(248,249,250)",
-      sh: "inset 0 0 0 1px rgb(206,212,218), 0px 2px 4px 0px rgba(0,0,0,0.075)",
+      sh: "inset 0 0 0 1px rgb(132,139,146), 0px 2px 4px 0px rgba(0,0,0,0.075)",
       c: "rgb(73,80,87)"
     },
     disabled: DISABLED_SOLID,
@@ -644,7 +644,7 @@ function CloseButton({
   const st = state || (hover ? "hover" : focus ? "focused" : "default");
   const [box, ico] = DIM[size] || DIM.sm;
   const bg = st === "default" ? "transparent" : darkBackground ? "rgba(255,255,255,0.2)" : st === "hover" ? "rgb(250,250,250)" : "rgb(255,255,255)";
-  const color = darkBackground ? "rgb(255,255,255)" : st === "default" ? "rgb(164,167,174)" : "rgb(113,118,128)";
+  const color = darkBackground ? "rgb(255,255,255)" : st === "default" ? "rgb(132,139,146)" : "rgb(113,118,128)";
   return /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-label": label,
@@ -710,8 +710,8 @@ const LOOK = {
     x: ["rgb(248,249,250)", "inset 0 0 0 1px rgb(233,234,235)", "rgb(173,181,189)"]
   },
   secondary: {
-    d: ["rgb(255,255,255)", "inset 0 0 0 1px rgb(206,212,218), " + SH, "rgb(73,80,87)"],
-    h: ["rgb(242,242,242)", "inset 0 0 0 1px rgb(206,212,218), 0px 2px 4px 0px rgba(0,0,0,0.075)", "rgb(52,58,64)"],
+    d: ["rgb(255,255,255)", "inset 0 0 0 1px rgb(132,139,146), " + SH, "rgb(73,80,87)"],
+    h: ["rgb(242,242,242)", "inset 0 0 0 1px rgb(132,139,146), 0px 2px 4px 0px rgba(0,0,0,0.075)", "rgb(52,58,64)"],
     x: ["rgb(248,249,250)", "inset 0 0 0 1px rgb(206,212,218), 0px 1px 2px 0px rgba(10,13,18,0.05)", "rgb(164,167,174)"]
   },
   tertiary: {
@@ -802,17 +802,17 @@ function look(h, st) {
     };
     if (st === "hover") return {
       bg: "rgb(242,242,242)",
-      sh: "inset 0 0 0 1px rgb(213,215,218), " + SH,
+      sh: "inset 0 0 0 1px rgb(132,139,146), " + SH,
       c: "rgb(73,80,87)"
     };
     if (st === "focused") return {
       bg: "rgb(255,255,255)",
-      sh: "inset 0 0 0 1px rgb(213,215,218), " + SH + ", " + RING,
+      sh: "inset 0 0 0 1px rgb(132,139,146), " + SH + ", " + RING,
       c: "rgb(113,118,128)"
     };
     return {
       bg: "rgb(255,255,255)",
-      sh: "inset 0 0 0 1px rgb(206,212,218), " + SH,
+      sh: "inset 0 0 0 1px rgb(132,139,146), " + SH,
       c: "rgb(113,118,128)"
     };
   }
@@ -1810,7 +1810,7 @@ function Alert({
     style: {
       border: "none",
       background: "transparent",
-      color: "var(--ax-text-tertiary)",
+      color: "#848B92",
       cursor: "pointer",
       padding: 2,
       height: "fit-content"
@@ -1839,7 +1839,7 @@ const COLORS = {
     bd: "#E9EAEB",
     fg: "#414651",
     dot: "#717680",
-    x: "#A4A7AE"
+    x: "#848B92"
   },
   brand: {
     bg: "var(--ax-teal-50)",
@@ -2072,7 +2072,7 @@ function Badge({
       border: "none",
       background: "transparent",
       cursor: "pointer",
-      color: solid ? "#fff" : c.x,
+      color: solid ? "#fff" : modern ? "#848B92" : c.x,
       borderRadius: pill && !modern ? 9999 : 3
     }
   }, /*#__PURE__*/React.createElement(Close, {
@@ -2165,11 +2165,10 @@ function Tag({
       display: "inline-flex",
       border: "none",
       background: "transparent",
-      color: c.fg,
+      color: c.x,
       cursor: "pointer",
       padding: 2,
-      borderRadius: 3,
-      opacity: 0.7
+      borderRadius: 3
     }
   }, /*#__PURE__*/React.createElement("svg", {
     width: "11",
@@ -2586,7 +2585,7 @@ function Toast({
     style: {
       border: "none",
       background: "transparent",
-      color: "var(--ax-text-tertiary)",
+      color: "#848B92",
       cursor: "pointer",
       padding: 2
     }
@@ -3115,7 +3114,7 @@ function FileUpload({
       style: {
         border: "none",
         background: "transparent",
-        color: "var(--ax-text-tertiary)",
+        color: "#848B92",
         cursor: "pointer",
         padding: 2
       }
@@ -3920,7 +3919,7 @@ function SearchBox({
     style: {
       border: "none",
       background: "transparent",
-      color: "var(--ax-text-tertiary)",
+      color: "#848B92",
       cursor: "pointer",
       padding: 2
     }
@@ -5378,7 +5377,7 @@ function Drawer({
     style: {
       border: "none",
       background: "transparent",
-      color: "var(--ax-text-tertiary)",
+      color: "#848B92",
       cursor: "pointer",
       padding: 4
     }
@@ -5906,7 +5905,7 @@ function Modal({
     style: {
       border: "none",
       background: "transparent",
-      color: "var(--ax-text-tertiary)",
+      color: "#848B92",
       cursor: "pointer",
       padding: 4,
       marginTop: -2
