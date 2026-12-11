@@ -350,6 +350,8 @@ class Component extends DCLogic {
         this._subT = setTimeout(() => {
           if (this.state.otp === '000000') { this.setState({ submitting: false, otpErr: true }); return; }
           clearTimeout(this._toastT);
+          // Download the e-Apostille PDF, then show the Apostille Downloaded modal.
+          try { const dl = document.createElement('a'); dl.href = 'assets/e-apostille.pdf'; dl.download = 'DM_PRANITHA_KOTLA_8742_0554_eAp_Final_20261210203717.pdf'; document.body.appendChild(dl); dl.click(); dl.remove(); } catch (err) {}
           this.setState({ submitting: false, modal: 'print', toast: false });
         }, 1200);
       },

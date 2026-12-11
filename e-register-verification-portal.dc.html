@@ -396,14 +396,8 @@ class Component extends DCLogic {
   };
 
   onDownload = () => {
-    const r = this.state.record;
-    const lines = ['APOSTILLE', '(Convention de La Haye du 5 octobre 1961)', ''].concat(r.fields.map(f => f.label + ': ' + f.value), ['', 'Certificate No. ' + r.number, 'Verified via the e-Register, Office of the Lieutenant Governor, State of Utah']);
-    const esc = s => s.replace(/[\\()]/g, m => '\\' + m).replace(/[^\x20-\x7E]/g, '-');
-    let y = 720; const content = 'BT /F1 12 Tf ' + lines.map(l => { const s = `1 0 0 1 72 ${y} Tm (${esc(l)}) Tj `; y -= 20; return s; }).join('') + 'ET';
-    const pdf = `%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length ${content.length}>>stream\n${content}\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF`;
-    const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
-    const a = document.createElement('a'); a.href = url; a.download = r.number + '.pdf'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    // Download the e-Apostille PDF.
+    const a = document.createElement('a'); a.href = 'assets/e-apostille.pdf'; a.download = 'DM_PRANITHA_KOTLA_8742_0554_eAp_Final_20261210203717.pdf'; document.body.appendChild(a); a.click(); a.remove();
     this.setState({ downloaded: true });
   };
 
@@ -461,7 +455,7 @@ class Component extends DCLogic {
       onChangeEmail: () => { clearInterval(this.timer); this.setState({ dl: 'email', code: '', errors: {} }); },
       resendDisabled: s.resendIn > 0, resendLabel: s.resendIn > 0 ? `Resend Code (${s.resendIn}s)` : 'Resend Code',
       onResend: () => this.startResend(),
-      fileName: (s.record?.number || '') + '.pdf', onDownload: this.onDownload, downloaded: s.downloaded,
+      fileName: 'DM_PRANITHA_KOTLA_8742_0554_eAp_Final_20261210203717.pdf', onDownload: this.onDownload, downloaded: s.downloaded,
     };
   }
 }
